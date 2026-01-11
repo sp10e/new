@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>بوابة شكاوى المناطق</title>
+<style>
+body { font-family: Tahoma; margin: 0; background: #f4f6f9; }
+header { background: #0d6efd; color: white; padding: 30px; text-align: center; }
+.sections { padding: 30px; text-align: center; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+.card { background: white; padding: 20px; width: 160px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); cursor: pointer; font-weight: bold; transition: 0.3s; }
+.card.active { background: #dc3545; color: white; }
+.form-section { background: white; padding: 30px; max-width: 600px; margin: 30px auto; border-radius: 8px; }
+label { display: block; margin-top: 15px; }
+input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; }
+button { margin-top: 20px; padding: 12px; width: 100%; background: #0d6efd; color: white; border: none; font-size: 16px; cursor: pointer; }
+button:hover { background: #084298; }
+.preview img { max-width: 100%; margin-top: 10px; border-radius: 8px; }
+#message { text-align: center; margin-top: 15px; color: green; font-weight: bold; }
+footer { background: #222; color: white; text-align: center; padding: 10px; }
+</style>
+</head>
+<body>
+<header>
+<h1>بوابة شكاوى المناطق</h1>
+<p>تقديم شكاوى المواطنين مع إرفاق صورة</p>
+</header>
+<section class="sections">
+<h2>اختر المنطقة</h2>
+<div class="cards">
+<div class="card" onclick="selectArea('هور رجب', this)">هور رجب</div>
+<div class="card" onclick="selectArea('أبو دشير', this)">أبو دشير</div>
+<div class="card" onclick="selectArea('حي الصحة', this)">حي الصحة</div>
+<div class="card" onclick="selectArea('الميكانيك', this)">الميكانيك</div>
+<div class="card" onclick="selectArea('حي آسيا', this)">حي آسيا</div>
+</div>
+</section>
+<section class="form-section">
+<h2>إرسال شكوى</h2>
+<form id="complaintForm">
+<label>الاسم الكامل</label>
+<input type="text" required>
+<label>رقم الهاتف</label>
+<input type="tel" required>
+<label>المنطقة</label>
+<select id="areaSelect" required>
+<option value="">اختر المنطقة</option>
+<option>هور رجب</option>
+<option>أبو دشير</option>
+<option>حي الصحة</option>
+<option>الميكانيك</option>
+<option>حي آسيا</option>
+</select>
+<label>نص الشكوى</label>
+<textarea rows="5" required></textarea>
+<label>إرفاق صورة (تصوير أو اختيار)</label>
+<input type="file" accept="image/*" capture="environment" id="imageInput">
+<div class="preview" id="preview"></div>
+<button type="submit">إرسال الشكوى</button>
+</form>
+<p id="message"></p>
+</section>
+<footer>
+<p>© 2026 تم انشاء الموقع  بأشراف احمد ابو درة</p>
+</footer>
+<script>
+function selectArea(area, element) {
+document.querySelectorAll('.card').forEach(card => { card.classList.remove('active'); });
+element.classList.add('active');
+document.getElementById("areaSelect").value = area;
+window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+imageInput.addEventListener("change", function () {
+preview.innerHTML = "";
+const file = this.files[0];
+if (file) {
+const img = document.createElement("img");
+img.src = URL.createObjectURL(file);
+preview.appendChild(img);
+}});
+document.getElementById("complaintForm").addEventListener("submit", function(e) {
+e.preventDefault();
+document.getElementById("message").innerText = "✅ تم إرسال الشكوى بنجاح، سيتم متابعتها من الجهة المختصة";
+this.reset();
+preview.innerHTML = "";
+document.querySelectorAll('.card').forEach(card => { card.classList.remove('active'); });
+});
+</script>
+</body>
+</html>
